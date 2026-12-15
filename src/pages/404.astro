@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro'
+---
+
+<Base title="404 — FX Lab">
+  <section class="mesh nf">
+    <div class="wrap inner">
+      <span class="fig">Fig. 404 — Sheet not found · Hoja no encontrada</span>
+      <h1>This page isn’t on the plan.</h1>
+      <p class="lead" lang="es">Esta página no está en el plano.</p>
+      <div class="ctas">
+        <a class="btn" href="/">FX Lab →</a>
+        <a class="btn btn-line" href="/es/">FX Lab en español →</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .nf {
+    border-bottom: 1px solid var(--line);
+  }
+  .inner {
+    padding-block: 120px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(36px, 5vw, 56px);
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+  }
+</style>

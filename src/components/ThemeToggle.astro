@@ -1,0 +1,79 @@
+---
+interface Props {
+  label: { light: string; dark: string }
+}
+
+const { label } = Astro.props
+---
+
+<button type="button" class="toggle" data-theme-toggle data-label-light={label.light} data-label-dark={label.dark} aria-label={label.light}>
+  <svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+    <circle cx="12" cy="12" r="4"></circle>
+    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+  </svg>
+  <svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"></path>
+  </svg>
+</button>
+
+<script>
+  // Alterna entre claro y oscuro partiendo del tema que se ve ahora (el
+  // guardado o el del sistema) y recuerda la elección.
+  const root = document.documentElement
+  const current = () =>
+    root.dataset.theme ?? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark')
+
+  const sync = () => {
+    const next = current() === 'dark' ? 'light' : 'dark'
+    document.querySelectorAll<HTMLElement>('[data-theme-toggle]').forEach((button) => {
+      const label = next === 'light' ? button.dataset.labelLight : button.dataset.labelDark
+      if (label) button.setAttribute('aria-label', label)
+    })
+  }
+
+  document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const theme = current() === 'dark' ? 'light' : 'dark'
+      root.dataset.theme = theme
+      try {
+        localStorage.setItem('theme', theme)
+      } catch {}
+      sync()
+    })
+  })
+  sync()
+</script>
+
+<style>
+  .toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--fg);
+    cursor: pointer;
+  }
+  .toggle:hover {
+    border-color: var(--fg);
+  }
+  /* En oscuro se ofrece el sol (pasar a claro); en claro, la luna. */
+  .moon {
+    display: none;
+  }
+  :global(:root[data-theme='light']) .sun {
+    display: none;
+  }
+  :global(:root[data-theme='light']) .moon {
+    display: block;
+  }
+  @media (prefers-color-scheme: light) {
+    :global(:root:not([data-theme='dark'])) .sun {
+      display: none;
+    }
+    :global(:root:not([data-theme='dark'])) .moon {
+      display: block;
+    }
+  }
+</style>

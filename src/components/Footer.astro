@@ -1,0 +1,45 @@
+---
+import { GITHUB_URL } from '../data/site'
+import { UI, localeFromPath } from '../i18n'
+
+const t = UI[localeFromPath(Astro.url.pathname)]
+---
+
+<footer class="footer">
+  <div class="wrap row">
+    <span class="fig">{t.footerFig}</span>
+    <nav aria-label={t.footerNav} class="links">
+      {t.nav.map((item) => <a href={item.href}>{item.label}</a>)}
+      <a href={GITHUB_URL} rel="noopener">GitHub</a>
+    </nav>
+    <span class="fig">© {new Date().getFullYear()} FX Lab</span>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    border-top: 1px solid var(--line);
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding-block: 28px;
+  }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    font-size: 14px;
+  }
+  .links a {
+    color: var(--muted);
+    text-decoration: none;
+    padding-block: 10px;
+  }
+  .links a:hover {
+    color: var(--fg);
+  }
+</style>

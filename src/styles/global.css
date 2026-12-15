@@ -1,0 +1,228 @@
+/* Copiado de la landing de FXCode (diseño «Malla»): plano técnico en blanco y
+   negro con un acento. Oscuro por defecto; claro con el sistema o el botón. */
+:root {
+  --bg: #050505;
+  --panel: #0b0b0b;
+  --fg: #f2f2f2;
+  --muted: #a8a8a8;
+  --faint: #7a7a7a;
+  --line: rgba(255, 255, 255, 0.14);
+  --line-strong: rgba(255, 255, 255, 0.3);
+  --mesh: rgba(255, 255, 255, 0.06);
+  --accent: #4fd1c5;
+  --accent-soft: rgba(79, 209, 197, 0.16);
+  --on-fg: #050505;
+  --font-sans: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme='dark']) {
+    --bg: #f6f6f3;
+    --panel: #ffffff;
+    --fg: #0d0d0d;
+    --muted: #4f4f4f;
+    --faint: #6b6b6b;
+    --line: rgba(0, 0, 0, 0.14);
+    --line-strong: rgba(0, 0, 0, 0.32);
+    --mesh: rgba(0, 0, 0, 0.06);
+    --accent: #0b7f76;
+    --accent-soft: rgba(11, 127, 118, 0.14);
+    --on-fg: #f6f6f3;
+    color-scheme: light;
+  }
+}
+
+:root[data-theme='light'] {
+  --bg: #f6f6f3;
+  --panel: #ffffff;
+  --fg: #0d0d0d;
+  --muted: #4f4f4f;
+  --faint: #6b6b6b;
+  --line: rgba(0, 0, 0, 0.14);
+  --line-strong: rgba(0, 0, 0, 0.32);
+  --mesh: rgba(0, 0, 0, 0.06);
+  --accent: #0b7f76;
+  --accent-soft: rgba(11, 127, 118, 0.14);
+  --on-fg: #f6f6f3;
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding-inline: 24px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* Rótulo de plano: «FIG. 01 — …» */
+.fig {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.mesh {
+  background-image:
+    linear-gradient(var(--mesh) 1px, transparent 1px),
+    linear-gradient(90deg, var(--mesh) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.rule {
+  border-top: 1px solid var(--line);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 22px;
+  text-decoration: none;
+  font-weight: 700;
+  background: var(--fg);
+  color: var(--on-fg);
+  border: 1px solid var(--fg);
+}
+
+.btn:hover {
+  background: transparent;
+  color: var(--fg);
+}
+
+.btn-line {
+  background: transparent;
+  color: var(--fg);
+  border-color: var(--line-strong);
+  font-weight: 500;
+}
+
+.btn-line:hover {
+  border-color: var(--fg);
+}
+
+.btn-sm {
+  min-height: 44px;
+  padding: 0 16px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+h1,
+h2,
+h3 {
+  letter-spacing: -0.02em;
+}
+
+.h2 {
+  margin: 0;
+  font-size: clamp(32px, 4vw, 44px);
+  line-height: 1.08;
+}
+
+.lead {
+  margin: 0;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.section {
+  padding-block: 96px;
+}
+
+/* Fila de tarea trabajando: el mismo barrido de la app. */
+.sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 20%, var(--accent-soft) 50%, transparent 80%);
+  transform: translateX(-100%);
+  animation: sweep 2.4s ease-in-out infinite;
+}
+
+@keyframes sweep {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .sweep::after {
+    animation: none;
+    transform: none;
+    opacity: 0.4;
+  }
+}
+
+pre.code {
+  margin: 0;
+  padding: 24px 28px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--fg);
+  overflow-x: auto;
+}
+
+pre.code .c {
+  color: var(--faint);
+}
+
+pre.code .ok {
+  color: var(--accent);
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+}

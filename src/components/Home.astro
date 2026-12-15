@@ -1,0 +1,495 @@
+---
+import Base from '../layouts/Base.astro'
+import { GITHUB_URL, LINKS } from '../data/site'
+import type { Locale } from '../i18n'
+
+interface Props {
+  locale: Locale
+}
+
+const { locale } = Astro.props
+
+/** Estado de cada producto: `live` lleva el acento; el resto, solo línea. */
+type Status = 'live' | 'experiment' | 'building' | 'soon'
+
+const T = {
+  en: {
+    hero: {
+      fig: 'Fig. 01 — FX Lab · Suite plan',
+      title: ['Open tools.', 'Each one on its own.', 'Together, a suite.'],
+      lead: 'FX Lab builds open tools for making software with AI agents. Use any of them alone — plan, orchestrate, edit, extend — and they fit together when you use more than one.',
+      products: 'See the products',
+      github: 'Follow on GitHub',
+      label:
+        'Blueprint of the FX Lab suite: four pieces — FX Planner, FX Code, FX Cut and FX Stack — each connected to the FX Lab core. FX Planner is available; the rest are on the way.',
+    },
+    idea: {
+      fig: 'Fig. 02 — The idea',
+      points: [
+        ['Open', 'The code and the skills are open. You can read them, run them on your machine and change them.'],
+        ['On its own', 'Every tool solves one job completely. You don’t need the rest of the suite to use it.'],
+        ['Together', 'Projects, tasks and agents move from one tool to the next, so the whole is more than the parts.'],
+      ],
+    },
+    products: {
+      id: 'products',
+      fig: 'Fig. 03 — Products',
+      title: 'Four pieces, one suite.',
+      lead: 'Each one has its own state of play. The ones still in the works link here as soon as there’s something to try.',
+    },
+    status: {
+      live: 'Available',
+      experiment: 'Experiment · Coming soon',
+      building: 'In development',
+      soon: 'Coming soon',
+    } satisfies Record<Status, string>,
+    items: {
+      planner: {
+        kind: 'planner',
+        line: 'A Linear-style planner for projects worked on with agents: tasks, queues, runners and remote agents. Known today as FXCode.',
+        cta: 'Go to fxcode.dev →',
+      },
+      code: {
+        kind: 'orchestrator',
+        line: 'An orchestrator for terminal agents: groups and coordinates Claude Code, Codex and OpenCode.',
+      },
+      cut: {
+        kind: 'video',
+        line: 'A video editor.',
+      },
+      stack: {
+        kind: 'skills',
+        line: 'Open-source skills for agents.',
+        cta: 'fxlab-org/fx-stack →',
+      },
+    },
+    soonLink: 'Not public yet',
+    plan: {
+      id: 'plan',
+      fig: 'Fig. 04 — Suite plan',
+      title: 'A plan for the whole suite is on the way.',
+      lead: 'One subscription for every FX Lab tool. No prices yet: until then, each tool is used on its own.',
+      cta: 'Follow FX Lab on GitHub →',
+    },
+  },
+  es: {
+    hero: {
+      fig: 'Fig. 01 — FX Lab · Plano de la suite',
+      title: ['Herramientas abiertas.', 'Cada una por su cuenta.', 'Juntas, una suite.'],
+      lead: 'FX Lab hace herramientas abiertas para construir software con agentes de IA. Usa cualquiera sola (planificar, orquestar, editar, ampliar) y encajan entre sí cuando usas más de una.',
+      products: 'Ver los productos',
+      github: 'Seguir en GitHub',
+      label:
+        'Plano de la suite FX Lab: cuatro piezas, FX Planner, FX Code, FX Cut y FX Stack, conectadas al núcleo de FX Lab. FX Planner ya está disponible; el resto, en camino.',
+    },
+    idea: {
+      fig: 'Fig. 02 — La idea',
+      points: [
+        ['Abiertas', 'El código y las skills son abiertos. Puedes leerlos, correrlos en tu máquina y cambiarlos.'],
+        ['Por su cuenta', 'Cada herramienta resuelve un trabajo completo. No necesitas el resto de la suite para usarla.'],
+        ['Juntas', 'Proyectos, tareas y agentes pasan de una herramienta a otra, así que el conjunto suma más que las partes.'],
+      ],
+    },
+    products: {
+      id: 'productos',
+      fig: 'Fig. 03 — Productos',
+      title: 'Cuatro piezas, una suite.',
+      lead: 'Cada una va a su ritmo. Las que siguen en marcha se enlazan aquí en cuanto haya algo para probar.',
+    },
+    status: {
+      live: 'Disponible',
+      experiment: 'Experimento · Próximamente',
+      building: 'En desarrollo',
+      soon: 'Próximamente',
+    } satisfies Record<Status, string>,
+    items: {
+      planner: {
+        kind: 'planificador',
+        line: 'Planificador tipo Linear para proyectos con agentes: tareas, colas, runners y agentes remotos. Hoy se llama FXCode.',
+        cta: 'Ir a fxcode.dev →',
+      },
+      code: {
+        kind: 'orquestador',
+        line: 'Orquestador de agentes de terminal: agrupa y coordina Claude Code, Codex y OpenCode.',
+      },
+      cut: {
+        kind: 'video',
+        line: 'Editor de video.',
+      },
+      stack: {
+        kind: 'skills',
+        line: 'Skills open source para agentes.',
+        cta: 'fxlab-org/fx-stack →',
+      },
+    },
+    soonLink: 'Aún no es público',
+    plan: {
+      id: 'plan',
+      fig: 'Fig. 04 — Plan de la suite',
+      title: 'Viene un plan para toda la suite.',
+      lead: 'Una sola suscripción para todas las herramientas de FX Lab. Todavía sin precios: mientras tanto, cada herramienta se usa por su cuenta.',
+      cta: 'Seguir a FX Lab en GitHub →',
+    },
+  },
+}
+
+const t = T[locale]
+
+const products: { key: keyof typeof LINKS; name: string; status: Status; href: string | null; cta?: string }[] = [
+  { key: 'planner', name: 'FX Planner', status: 'live', href: LINKS.planner, cta: t.items.planner.cta },
+  { key: 'code', name: 'FX Code', status: 'experiment', href: LINKS.code },
+  { key: 'cut', name: 'FX Cut', status: 'building', href: LINKS.cut },
+  // Con el repo público, FX Stack pasa a 'live' y enlaza a LINKS.stack.
+  { key: 'stack', name: 'FX Stack', status: LINKS.stack ? 'live' : 'soon', href: LINKS.stack, cta: t.items.stack.cta },
+]
+
+// Plano de la portada: el núcleo en el centro y una pieza en cada esquina.
+const NW = 200
+const NH = 84
+const nodes = [
+  { key: 'planner', x: 10, y: 10, edge: 'M210 52 H270 V178' },
+  { key: 'code', x: 390, y: 10, edge: 'M390 52 H330 V178' },
+  { key: 'cut', x: 10, y: 346, edge: 'M210 388 H270 V262' },
+  { key: 'stack', x: 390, y: 346, edge: 'M390 388 H330 V262' },
+].map((n) => {
+  const p = products.find((product) => product.key === n.key)!
+  return { ...n, name: p.name, kind: t.items[p.key].kind, live: p.status === 'live' }
+})
+---
+
+<Base>
+  <section class="mesh hero-section">
+    <div class="wrap hero">
+      <div class="copy">
+        <span class="fig">{t.hero.fig}</span>
+        <h1>{t.hero.title[0]}<br />{t.hero.title[1]}<br /><span class="accent">{t.hero.title[2]}</span></h1>
+        <p class="lead big">{t.hero.lead}</p>
+        <div class="ctas">
+          <a class="btn" href={`#${t.products.id}`}>{t.hero.products}</a>
+          <a class="btn btn-line" href={GITHUB_URL} rel="noopener">{t.hero.github}</a>
+        </div>
+        <p class="prompt mono">planner · code · cut · stack</p>
+      </div>
+      <svg class="suite" viewBox="0 0 600 440" role="img" aria-label={t.hero.label}>
+        <g fill="none" stroke-width="1.2">
+          {
+            nodes.map((n, i) => (
+              <path
+                class:list={['edge', { live: n.live }]}
+                style={`--i: ${i}`}
+                d={n.edge}
+                stroke={n.live ? 'var(--accent)' : 'var(--line-strong)'}
+                stroke-dasharray={n.live ? '4 4' : undefined}
+              />
+            ))
+          }
+        </g>
+        <g class="core">
+          <rect x="220" y="178" width="160" height="84" fill="var(--panel)" stroke="currentColor" stroke-width="1.5" />
+          <text x="234" y="202" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--faint)" letter-spacing=".5">suite · core</text>
+          <text x="234" y="236" font-size="22" font-weight="700" fill="currentColor">FX Lab</text>
+        </g>
+        {
+          nodes.map((n, i) => (
+            <g class="node" style={`--i: ${i}`}>
+              <rect
+                x={n.x}
+                y={n.y}
+                width={NW}
+                height={NH}
+                fill={n.live ? 'var(--accent-soft)' : 'var(--panel)'}
+                stroke={n.live ? 'var(--accent)' : 'var(--line-strong)'}
+                stroke-dasharray={n.live ? undefined : '4 4'}
+              />
+              {n.live && <circle class="live-dot" cx={n.x + NW - 16} cy={n.y + 18} r="3.5" fill="var(--accent)" />}
+              <text x={n.x + 14} y={n.y + 26} font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--faint)" letter-spacing=".5">
+                {String(i + 1).padStart(2, '0')} · {n.kind}
+              </text>
+              <text x={n.x + 14} y={n.y + 58} font-size="20" font-weight="500" fill="currentColor">
+                {n.name}
+              </text>
+            </g>
+          ))
+        }
+      </svg>
+    </div>
+  </section>
+
+  <section class="rule">
+    <div class="wrap section stack">
+      <span class="fig">{t.idea.fig}</span>
+      <div class="board">
+        {
+          t.idea.points.map(([title, text], i) => (
+            <div class="cell">
+              <span class="mono accent small">{String(i + 1).padStart(2, '0')}</span>
+              <h2 class="h3">{title}</h2>
+              <p>{text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id={t.products.id} class="rule">
+    <div class="wrap section stack">
+      <div class="split">
+        <div class="stack-sm">
+          <span class="fig">{t.products.fig}</span>
+          <h2 class="h2">{t.products.title}</h2>
+        </div>
+        <p class="lead narrow">{t.products.lead}</p>
+      </div>
+      <ul class="board products" role="list">
+        {
+          products.map((p, i) => (
+            <li class:list={['cell', 'product', { live: p.status === 'live' }]}>
+              <div class="product-head">
+                <span class="mono small faint">
+                  {String(i + 1).padStart(2, '0')} · {t.items[p.key].kind}
+                </span>
+                <span class:list={['tag', 'mono', { 'tag-live': p.status === 'live' }]}>{t.status[p.status]}</span>
+              </div>
+              <h3>{p.name}</h3>
+              <p>{t.items[p.key].line}</p>
+              {p.href ? (
+                <a class="link mono" href={p.href} rel="noopener">
+                  {p.cta}
+                </a>
+              ) : (
+                <span class="link mono faint">{t.soonLink}</span>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section id={t.plan.id} class="rule">
+    <div class="wrap section">
+      <div class="notice">
+        <span class="fig accent">{t.plan.fig}</span>
+        <h2 class="h2">{t.plan.title}</h2>
+        <p class="lead">{t.plan.lead}</p>
+        <a class="btn btn-line btn-sm" href={GITHUB_URL} rel="noopener">{t.plan.cta}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero-section {
+    border-bottom: 1px solid var(--line);
+  }
+  .hero {
+    padding-block: 88px 72px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    align-items: center;
+  }
+  .copy {
+    flex: 1.3 1 520px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(36px, 4.2vw, 50px);
+    line-height: 1.04;
+    letter-spacing: -0.03em;
+  }
+  .accent {
+    color: var(--accent);
+  }
+  .faint {
+    color: var(--faint);
+  }
+  .small {
+    font-size: 12px;
+  }
+  .big {
+    font-size: 19px;
+    max-width: 540px;
+  }
+  .ctas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .prompt {
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+    border-left: 1px solid var(--accent);
+    padding: 6px 0 6px 14px;
+  }
+  .suite {
+    flex: 1 1 420px;
+    min-width: 0;
+    width: 100%;
+    height: auto;
+    color: var(--fg);
+  }
+  .stack {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .stack-sm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 640px;
+  }
+  .split {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+  }
+  .narrow {
+    max-width: 420px;
+  }
+
+  /* Tablero: celdas con regla fina, como las especificaciones de FXCode. */
+  .board {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    border-top: 1px solid var(--line-strong);
+    border-left: 1px solid var(--line-strong);
+  }
+  .cell {
+    padding: 28px 24px 32px;
+    border-right: 1px solid var(--line-strong);
+    border-bottom: 1px solid var(--line-strong);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cell h3,
+  .cell .h3 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 500;
+  }
+  .cell p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .products {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+  @media (min-width: 720px) {
+    .product {
+      min-height: 280px;
+    }
+  }
+  .product.live {
+    background: var(--accent-soft);
+  }
+  .product h3 {
+    font-size: 26px;
+    font-weight: 700;
+  }
+  .product p {
+    flex: 1;
+  }
+  /* El estado siempre en su propia línea, para que las tarjetas queden alineadas. */
+  .product-head {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .tag {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border: 1px solid var(--line-strong);
+    color: var(--muted);
+  }
+  .tag-live {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .link {
+    font-size: 13px;
+    padding-block: 12px 0;
+    text-decoration: none;
+  }
+  a.link {
+    color: var(--fg);
+  }
+  a.link:hover {
+    color: var(--accent);
+  }
+
+  .notice {
+    border: 1px solid var(--line-strong);
+    background: var(--panel);
+    padding: 40px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .notice .lead {
+    max-width: 620px;
+  }
+
+  /* El plano se dibuja al cargar: piezas, luego las conexiones. */
+  .suite .node,
+  .suite .core {
+    animation: appear 0.5s ease both;
+    animation-delay: calc(0.1s + var(--i, 0) * 0.1s);
+  }
+  .suite .edge {
+    animation: appear 0.5s ease both;
+    animation-delay: calc(0.6s + var(--i, 0) * 0.1s);
+  }
+  .suite .edge.live {
+    animation:
+      appear 0.5s ease both,
+      flow 1.2s linear infinite;
+    animation-delay: 0.6s, 1.1s;
+  }
+  .live-dot {
+    animation: pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes appear {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -16;
+    }
+  }
+  @keyframes pulse {
+    50% {
+      opacity: 0.3;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .suite .node,
+    .suite .core,
+    .suite .edge,
+    .suite .edge.live,
+    .live-dot {
+      animation: none;
+    }
+  }
+</style>

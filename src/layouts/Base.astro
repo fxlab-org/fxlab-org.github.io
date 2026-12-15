@@ -1,0 +1,88 @@
+---
+import '../styles/global.css'
+import Header from '../components/Header.astro'
+import Footer from '../components/Footer.astro'
+import { UI, alternatesOf, localeFromPath, normalize } from '../i18n'
+
+interface Props {
+  title?: string
+  description?: string
+}
+
+const path = normalize(Astro.url.pathname)
+const locale = localeFromPath(path)
+const t = UI[locale]
+const { title = t.title, description = t.description } = Astro.props
+
+const alternates = alternatesOf(path)
+const site = Astro.site ?? new URL('https://fxlab-org.github.io')
+const abs = (p: string) => new URL(p, site).href
+// Para el script de idioma: a dónde ir en español desde esta página inglesa.
+const esPath = locale === 'en' ? (alternates?.es ?? null) : null
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/*
+      Idioma, antes de pintar nada. Solo actúa en las páginas en inglés (las de
+      /es/ son una elección explícita): con «es» guardado por el selector, o en
+      la primera visita con el navegador en español (una sola vez, marcada con
+      `lang-auto`), va a la misma página en español.
+    */}
+    {
+      esPath && (
+        <script is:inline define:vars={{ esPath }}>
+          try {
+            var saved = localStorage.getItem('lang')
+            var browserEs = /^es\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language || '')
+            if (saved === 'es' || (!saved && browserEs && !localStorage.getItem('lang-auto'))) {
+              if (!saved) localStorage.setItem('lang-auto', '1')
+              location.replace(esPath + location.search + location.hash)
+            }
+          } catch {}
+        </script>
+      )
+    }
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={abs(path)} />
+    {
+      alternates && (
+        <>
+          <link rel="alternate" hreflang="en" href={abs(alternates.en)} />
+          <link rel="alternate" hreflang="es" href={abs(alternates.es)} />
+          <link rel="alternate" hreflang="x-default" href={abs(alternates.en)} />
+        </>
+      )
+    }
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={abs(path)} />
+    <meta property="og:locale" content={locale === 'es' ? 'es_ES' : 'en_US'} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+    />
+    <!-- El tema elegido se aplica antes de pintar, sin parpadeo. -->
+    <script is:inline>
+      try {
+        const saved = localStorage.getItem('theme')
+        if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
