@@ -6,10 +6,10 @@ FX Lab hace herramientas abiertas para construir software con agentes de IA. Cad
 
 | Producto | Qué hace | Estado |
 | --- | --- | --- |
-| FX Planner | Planificador tipo Linear para proyectos con agentes (hoy, [FXCode](https://fxcode.dev)) | Disponible |
+| [FX Planner](https://fxplanner.dev) | Planificador tipo Linear para proyectos con agentes | Disponible |
 | FX Code | Orquestador de agentes de terminal (Claude Code, Codex, OpenCode) | Experimento |
 | FX Cut | Editor de video | En desarrollo |
-| FX Stack | Skills open source para agentes | Próximamente |
+| [FX Stack](https://github.com/fxlab-org/fx-stack) | Skills open source para agentes | Disponible |
 
 ## Desarrollo
 
@@ -19,7 +19,7 @@ npm run dev      # http://localhost:4322
 npm run build    # genera dist/
 ```
 
-Sitio estático con [Astro](https://astro.build), sin backend ni login. Inglés en la raíz y español bajo `/es/`. Los estilos y componentes (cabecera, selector de idioma y de tema) vienen de la landing de FXCode.
+Sitio estático con [Astro](https://astro.build), sin backend ni login. Inglés en la raíz y español bajo `/es/`. Los estilos y componentes (cabecera, selector de idioma y de tema) vienen de la landing de FX Planner.
 
 - Textos: `src/components/Home.astro` (página) y `src/i18n/index.ts` (cabecera y pie), en los dos idiomas.
 - Enlaces de los productos: `src/data/site.ts`. Cuando un producto tenga algo público, poner su URL ahí.

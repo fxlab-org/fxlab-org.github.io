@@ -21,7 +21,7 @@ const T = {
       products: 'See the products',
       github: 'Follow on GitHub',
       label:
-        'Blueprint of the FX Lab suite: four pieces — FX Planner, FX Code, FX Cut and FX Stack — each connected to the FX Lab core. FX Planner is available; the rest are on the way.',
+        'Blueprint of the FX Lab suite: four pieces — FX Planner, FX Code, FX Cut and FX Stack — each connected to the FX Lab core. FX Planner and FX Stack are available; the rest are on the way.',
     },
     idea: {
       fig: 'Fig. 02 — The idea',
@@ -46,8 +46,8 @@ const T = {
     items: {
       planner: {
         kind: 'planner',
-        line: 'A Linear-style planner for projects worked on with agents: tasks, queues, runners and remote agents. Known today as FXCode.',
-        cta: 'Go to fxcode.dev →',
+        line: 'A Linear-style planner for projects worked on with agents: tasks, queues, runners and remote agents.',
+        cta: 'Go to fxplanner.dev →',
       },
       code: {
         kind: 'orchestrator',
@@ -80,7 +80,7 @@ const T = {
       products: 'Ver los productos',
       github: 'Seguir en GitHub',
       label:
-        'Plano de la suite FX Lab: cuatro piezas, FX Planner, FX Code, FX Cut y FX Stack, conectadas al núcleo de FX Lab. FX Planner ya está disponible; el resto, en camino.',
+        'Plano de la suite FX Lab: cuatro piezas, FX Planner, FX Code, FX Cut y FX Stack, conectadas al núcleo de FX Lab. FX Planner y FX Stack ya están disponibles; el resto, en camino.',
     },
     idea: {
       fig: 'Fig. 02 — La idea',
@@ -105,8 +105,8 @@ const T = {
     items: {
       planner: {
         kind: 'planificador',
-        line: 'Planificador tipo Linear para proyectos con agentes: tareas, colas, runners y agentes remotos. Hoy se llama FXCode.',
-        cta: 'Ir a fxcode.dev →',
+        line: 'Planificador tipo Linear para proyectos con agentes: tareas, colas, runners y agentes remotos.',
+        cta: 'Ir a fxplanner.dev →',
       },
       code: {
         kind: 'orquestador',
@@ -136,11 +136,10 @@ const T = {
 const t = T[locale]
 
 const products: { key: keyof typeof LINKS; name: string; status: Status; href: string | null; cta?: string }[] = [
-  { key: 'planner', name: 'FX Planner', status: 'live', href: LINKS.planner, cta: t.items.planner.cta },
+  { key: 'planner', name: 'FX Planner', status: 'live', href: locale === 'es' ? `${LINKS.planner}/es/` : LINKS.planner, cta: t.items.planner.cta },
   { key: 'code', name: 'FX Code', status: 'experiment', href: LINKS.code },
   { key: 'cut', name: 'FX Cut', status: 'building', href: LINKS.cut },
-  // Con el repo público, FX Stack pasa a 'live' y enlaza a LINKS.stack.
-  { key: 'stack', name: 'FX Stack', status: LINKS.stack ? 'live' : 'soon', href: LINKS.stack, cta: t.items.stack.cta },
+  { key: 'stack', name: 'FX Stack', status: 'live', href: LINKS.stack, cta: t.items.stack.cta },
 ]
 
 // Plano de la portada: el núcleo en el centro y una pieza en cada esquina.
@@ -357,7 +356,7 @@ const nodes = [
     max-width: 420px;
   }
 
-  /* Tablero: celdas con regla fina, como las especificaciones de FXCode. */
+  /* Tablero: celdas con regla fina, como las especificaciones de FX Planner. */
   .board {
     margin: 0;
     padding: 0;
