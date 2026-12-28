@@ -6,7 +6,7 @@ import { defineConfig } from 'astro/config'
 export default defineConfig({
   site: 'https://fxlab-org.github.io',
   server: { port: 4322 },
-  // Igual que la landing de FXCode: inglés en la raíz y español bajo /es/.
+  // Igual que la landing de FX Planner: inglés en la raíz y español bajo /es/.
   i18n: {
     defaultLocale: 'en',
     locales: ['en', 'es'],

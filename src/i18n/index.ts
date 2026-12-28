@@ -1,6 +1,6 @@
 /**
  * Idiomas del sitio: inglés por defecto (en la raíz) y español bajo /es/,
- * igual que la landing de FXCode.
+ * igual que la landing de FX Planner.
  */
 export const LOCALES = ['en', 'es'] as const
 export type Locale = (typeof LOCALES)[number]
